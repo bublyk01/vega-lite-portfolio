@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualization Portfolio - Volodymyr Bublyk</title>
+
+    <!-- Pico.css for clean, minimal styling -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+    <!-- Vega-Lite library for interactive visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+    <style>
+        /* KSE Brand: Override Pico.css with official colors */
+        :root {
+            --pico-primary: rgb(0, 57, 100); /* KSE Dark Midnight Blue */
+            --pico-primary-hover: rgb(0, 77, 130);
+        }
+
+
+        body { line-height: 1.3; }
+        h1, h2, h3, h4, h5, h6 { line-height: 1.15; }
+
+        /* Visualization containers */
+        article > div { width: 100%; min-height: 400px; }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        
+        <!-- ============================================
+             GETTING STARTED - READ THIS FIRST!
+             ============================================
+
+             HOW TO USE THIS TEMPLATE:
+             1. Replace all [placeholder text] in square brackets with your content
+             2. Copy visualization sections to add more (you need minimum 5)
+             3. Test by opening this file in your browser
+             4. Delete instructional comments before submitting
+
+             📖 FOR COMPLETE REQUIREMENTS: See ASSIGNMENT.md
+
+             Quick checklist:
+             - Replace [Your Name], video link, and introduction theme
+             - Add 5+ visualizations with context, design decisions, insights, sources
+             - Include unified theme connecting all visualizations
+             - Embed your 5-7 minute video presentation link
+
+             ============================================ -->
+
+        <!-- ============================================
+             HEADER SECTION - Replace with your information
+             ============================================ -->
+        <hgroup>
+            <h1>Volodymyr Bublyk</h1>
+            <p>Data Visualization Portfolio</p>
+            <p>Principles of Data Visualization | KSE | Fall 2025</p>
+        </hgroup>
+
+        <!-- ============================================
+             VIDEO PRESENTATION - Add your video link
+             Required: 5-7 minutes, covers theme + key visualizations
+             See ASSIGNMENT.md for detailed video requirements
+             ============================================ -->
+        <article>
+            <header>
+                <h2>📹 Video Presentation</h2>
+            </header>
+            <p>
+                <strong>Watch my portfolio walkthrough (5-7 minutes):</strong><br>
+                <a href="https://youtu.be/40fXLy2rDbk" target="_blank" role="button">
+                    ▶️ View Video Presentation
+                </a>
+            </p>
+            <p>
+                <small>
+                    <em>Note: If using Google Drive, make sure to enable external access to your video!</em>
+                </small>
+            </p>
+        </article>
+
+        <!-- ============================================
+             INTRODUCTION - Explain your unified THEME (3-5 sentences)
+
+             Your theme should connect all visualizations around a common
+             question or domain. See ASSIGNMENT.md for examples.
+             ============================================ -->
+        <article>
+            <header>
+                <h2>Introduction</h2>
+            </header>
+            <p>
+                I have found an interesting dataset on kaggle, which has about a million rows of data recorded from cars being sold on the used market in the UK in 2022. Considering that the automotive industry is currently going through yet another major change with a shift towards more efficient/electric cars, it is interesting to analyse how older cars age - and their price depreciation is a very good marker of the state they are currently in. My 6 visualisations show how different factors have affected prices of used cars in 2022.
+            </p>
+        </article>
+
+        <!-- ============================================
+             VISUALIZATION 1: VEGA-LITE EXAMPLE
+
+             Copy this <article> block to add more visualizations.
+             For other viz types, see examples below (Tableau, R/ggplot2, images).
+             See ASSIGNMENT.md for quality checklist requirements.
+             ============================================ -->
+        <article>
+            <header>
+                <h2>1. Mileage vs average price (top 10 most popular models)</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                Usually, people perceive mileage as the main factor, determining how good or bad a used car is - and often they do so for a good reason. This graph shows how much higher mileage depreciates the value of each model of a car on average - answering the question, how hard does mileage actually affect the value of the car?
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                I chose a line chart specifically for this graph, as it shows continuous trends well - such as mileage on a car - without overcomplicating the visualisation when more than a few car models are shown at the same time.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis1"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec1 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Mileage vs average price (10 most popular models)",
+    "subtitle": [
+      "Average price for a car of the same year, depending on its mileage"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "vis1_model_mileage_median.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year_num": "number",
+        "pop_rank_year": "number",
+        "bin_start": "number",
+        "bin_end": "number",
+        "median_price": "number",
+        "obs_count": "number",
+        "maxMileageRaw": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "yearPick",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1992,
+        "max": 2022,
+        "step": 1,
+        "name": "Year: "
+      }
+    },
+    { "name": "xCap", "value": 140000 }
+  ],
+  "transform": [
+    {
+      "filter": "isFinite(datum.year_num) && isFinite(datum.bin_start) && isFinite(datum.median_price) && isValid(datum.model) && isFinite(datum.pop_rank_year)"
+    },
+    { "filter": "datum.year_num === yearPick" },
+    { "filter": "datum.pop_rank_year <= 10" },
+    { "filter": "datum.bin_start <= xCap" },
+    { "calculate": "min(datum.maxMileageRaw, xCap)", "as": "maxMileageVisible" }
+  ],
+  "mark": { "type": "line", "strokeWidth": 2, "interpolate": "monotone" },
+  "encoding": {
+    "x": {
+      "field": "bin_start",
+      "type": "quantitative",
+      "title": "Mileage",
+      "axis": { "labelExpr": "format(datum.value, ',')", "tickCount": 10 },
+      "scale": { "domain": [0, { "expr": "xCap" }], "nice": false, "zero": true }
+    },
+    "y": {
+      "field": "median_price",
+      "type": "quantitative",
+      "title": "Median price (£)",
+      "axis": { "labelExpr": "format(datum.value, ',')", "tickCount": 8 },
+      "scale": { "zero": true }
+    },
+    "color": {
+      "field": "model",
+      "type": "nominal",
+      "title": "Brand and model",
+      "legend": { "orient": "right", "symbolType": "stroke", "symbolStrokeWidth": 3 }
+    },
+    "tooltip": [
+      { "field": "model", "type": "nominal", "title": "Model" },
+      { "field": "bin_start", "type": "quantitative", "title": "Mileage bin (start)", "format": "," },
+      { "field": "bin_end", "type": "quantitative", "title": "Mileage bin (end)", "format": "," },
+      { "field": "median_price", "type": "quantitative", "title": "Median price (£)", "format": "," },
+      { "field": "obs_count", "type": "quantitative", "title": "Listings in bin", "format": "," },
+      { "field": "maxMileageVisible", "type": "quantitative", "title": "Highest mileage in the bin", "format": "," }
+    ]
+  },
+  "width": 1015,
+  "height": 520,
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "labelColor": "#333",
+      "titleColor": "#222",
+      "padding": 8
+    },
+    "view": { "stroke": "transparent" }
+  }
+}
+
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis1', spec1, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                1 - The more luxurious a car is, the harder it depreciates during the initial couple thousand miles
+2 - After the initial hit to the price (new/nearly new car becoming a used car), cars from each brand lose value more or less identically, in terms of percentage of depreciation, and they do so relatively slowly
+
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+
+        <!-- ============================================
+             VISUALIZATION 2: TABLEAU PUBLIC EXAMPLE
+
+             Publish to YOUR Tableau Public account (required).
+             Get embed code and paste below.
+             ============================================ -->
+        <article>
+            <header>
+                <h2>2. Mileage vs average price (top 10 most popular brands)</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                Previous graph has shown us how hard most popular car models depreciate - yet it does not really prove or disprove a popular stereotype just yet, claiming that luxurious cars depreciate especially hard, compared to regular cars. This graph shows whether this is indeed the case - and the answer is, yes, it is partially true.
+
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                Line chart was used here once again, since it shows continuous trends well without becoming overcomplicated after a few brands have been shown already.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis2"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec2 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Mileage vs average price (top 10 brands)",
+    "subtitle": [
+      "Average price for a car of a given brand during a particular year, depending on its mileage"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "vis2_make_mileage_median.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "pop_rank_year": "number",
+        "bin_start": "number",
+        "bin_end": "number",
+        "median_price": "number",
+        "obs_count": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "yearPick",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1992,
+        "max": 2022,
+        "step": 1,
+        "name": "Year: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "isFinite(datum.year) && isFinite(datum.bin_start) && isFinite(datum.median_price) && isValid(datum.make) && isFinite(datum.pop_rank_year)"
+    },
+    { "filter": "datum.year === yearPick" },
+    { "filter": "datum.pop_rank_year <= 10" },
+    { "filter": "datum.median_price > 0" }
+  ],
+  "mark": { "type": "line", "strokeWidth": 2, "interpolate": "monotone" },
+  "encoding": {
+    "x": {
+      "field": "bin_start",
+      "type": "quantitative",
+      "title": "Mileage",
+      "axis": { "labelExpr": "format(datum.value, ',')", "tickCount": 10 },
+      "scale": { "zero": true }
+    },
+    "y": {
+      "field": "median_price",
+      "type": "quantitative",
+      "title": "Median price (£)",
+      "axis": { "labelExpr": "format(datum.value, ',')", "tickCount": 8 },
+      "scale": { "zero": true }
+    },
+    "color": {
+      "field": "make",
+      "type": "nominal",
+      "title": "Brand",
+      "legend": { "orient": "right", "symbolType": "stroke", "symbolStrokeWidth": 3 }
+    },
+    "tooltip": [
+      { "field": "make", "type": "nominal", "title": "Brand" },
+      { "field": "bin_start", "type": "quantitative", "title": "Mileage bin (start)", "format": "," },
+      { "field": "bin_end", "type": "quantitative", "title": "Mileage bin (end)", "format": "," },
+      { "field": "median_price", "type": "quantitative", "title": "Median price (£)", "format": "," },
+      { "field": "obs_count", "type": "quantitative", "title": "Listings in bin", "format": "," }
+    ]
+  },
+  "width": 1015,
+  "height": 520,
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "labelColor": "#333",
+      "titleColor": "#222",
+      "padding": 8
+    },
+    "view": { "stroke": "transparent" }
+  }
+}
+
+
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis2', spec2, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                Cars from luxurious car manufacturers do indeed tend to lose their value slightly more, than regular cars do, though this statement has a few caveats:
+Biggest difference lies in the previously mentioned new car price decrease - it is bigger in terms of percentage, compared to regular cars
+Luxurious car markets simply have less cars being sold - and less people are buying them, meaning that prices vary a lot from car to car. If a car is poorly specked and has high mileage, it does indeed lose more of its original value (in %, of course) compared to any other regular car with the same mileage.
+Otherwise, the decrease stays more or less the same, and sudden spikes are usually affected by other factors - bad models being released, sudden market changes, etc.
+
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+
+        <!-- ============================================
+             VISUALIZATION 3: R (ggplot2) EXAMPLE
+             External library example - export as image
+             ============================================ -->
+        <article>
+            <header>
+                <h2>3. Prices of cars by engine size (base vs latest year)</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                Another concept, which exists in the automotive world, lies in people thinking that cars with bigger engines generally tend to hold their value worse - since running costs for such cars are usually way higher, compared to more economic examples with smaller engines. The point of this graph, once again, is to prove or disprove this point - and it is true for large engines, but up until a certain point this is not the case at all.
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                Scatter plot was used here to show the difference (in terms of percentage of depreciation) between different engine size groups, since it looks less busy on the graph, compared to other chart types, which highlight categorical data well (I was considering doing it as a bar chart immediately). Giving each engine size category its own color allows us to quickly grasp the idea of the data.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis3"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec3 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Prices of cars by engine size (base vs latest year)",
+    "subtitle": [
+      "Graph compares what the average price of each engine size group is for 2 chosen years (2017 and 2022 by default)",
+      "Depreciation = (base year price − latest year price) / base year price × 100"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "vis3_engine_bin_medians.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "engine_bin": "number",
+        "median_price": "number",
+        "obs_count": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "chosenYear",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1995,
+        "max": 2022,
+        "step": 1,
+        "name": "Base year: "
+      }
+    },
+    {
+      "name": "comparisonYear",
+      "value": 2022,
+      "bind": {
+        "input": "range",
+        "min": 1995,
+        "max": 2022,
+        "step": 1,
+        "name": "Latest year: "
+      }
+    },
+    {
+      "name": "showColors",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Show engine size groups (colors)"}
+    },
+    {
+      "name": "minBinCount",
+      "value": 60,
+      "bind": {
+        "input": "range",
+        "min": 10,
+        "max": 300,
+        "step": 10,
+        "name": "Min listings per bin: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "isFinite(datum.year) && isFinite(datum.engine_bin) && isFinite(datum.median_price) && isFinite(datum.obs_count)"
+    },
+    {"filter": "datum.year === chosenYear || datum.year === comparisonYear"},
+    {
+      "calculate": "datum.year === chosenYear ? datum.median_price : null",
+      "as": "base_price_temp"
+    },
+    {
+      "calculate": "datum.year === comparisonYear ? datum.median_price : null",
+      "as": "new_price_temp"
+    },
+    {
+      "calculate": "datum.year === chosenYear ? datum.obs_count : null",
+      "as": "base_n_temp"
+    },
+    {
+      "calculate": "datum.year === comparisonYear ? datum.obs_count : null",
+      "as": "new_n_temp"
+    },
+    {
+      "joinaggregate": [
+        {"op": "max", "field": "base_price_temp", "as": "base_price"},
+        {"op": "max", "field": "new_price_temp", "as": "new_price"},
+        {"op": "max", "field": "base_n_temp", "as": "base_n"},
+        {"op": "max", "field": "new_n_temp", "as": "new_n"}
+      ],
+      "groupby": ["engine_bin", "engine_group"]
+    },
+    {
+      "filter": "chosenYear !== comparisonYear && isFinite(datum.base_price) && isFinite(datum.new_price) && datum.base_price > 0"
+    },
+    {"filter": "datum.base_n >= minBinCount && datum.new_n >= minBinCount"},
+    {
+      "calculate": "(datum.base_price - datum.new_price) / datum.base_price * 100",
+      "as": "depreciation_percent"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "max",
+          "field": "depreciation_percent",
+          "as": "depreciation_percent"
+        },
+        {"op": "max", "field": "base_price", "as": "base_price"},
+        {"op": "max", "field": "new_price", "as": "new_price"},
+        {"op": "max", "field": "base_n", "as": "base_n"},
+        {"op": "max", "field": "new_n", "as": "new_n"}
+      ],
+      "groupby": ["engine_bin", "engine_group"]
+    }
+  ],
+  "layer": [
+    {
+      "mark": {"type": "rule", "strokeDash": [4, 4], "strokeWidth": 1},
+      "encoding": {"y": {"datum": 0}}
+    },
+    {
+      "mark": {"type": "point", "filled": true, "size": 90, "opacity": 0.9},
+      "encoding": {
+        "x": {
+          "field": "engine_bin",
+          "type": "quantitative",
+          "title": "Engine size (L)",
+          "axis": {"labelExpr": "format(datum.value, '.1f')", "tickCount": 10}
+        },
+        "y": {
+          "field": "depreciation_percent",
+          "type": "quantitative",
+          "title": "Depreciation vs base year (%)",
+          "axis": {"labelExpr": "format(datum.value, '.0f')", "tickCount": 8}
+        },
+        "color": {
+          "condition": {
+            "param": "showColors",
+            "field": "engine_group",
+            "type": "nominal",
+            "title": "Engine size groups"
+          },
+          "value": "steelblue"
+        },
+        "tooltip": [
+          {
+            "field": "engine_bin",
+            "type": "quantitative",
+            "title": "Engine bin (L)",
+            "format": ".1f"
+          },
+          {"field": "engine_group", "type": "nominal", "title": "Group"},
+          {
+            "field": "base_price",
+            "type": "quantitative",
+            "title": "Median price (base year)",
+            "format": ","
+          },
+          {
+            "field": "new_price",
+            "type": "quantitative",
+            "title": "Median price (latest year)",
+            "format": ","
+          },
+          {
+            "field": "depreciation_percent",
+            "type": "quantitative",
+            "title": "Depreciation / appreciation (%)",
+            "format": ".1f"
+          },
+          {
+            "field": "base_n",
+            "type": "quantitative",
+            "title": "Listings (base year)",
+            "format": ","
+          },
+          {
+            "field": "new_n",
+            "type": "quantitative",
+            "title": "Listings (latest year)",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+  "width": 1015,
+  "height": 520,
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "labelColor": "#333",
+      "titleColor": "#222",
+      "padding": 8
+    },
+    "view": {"stroke": "transparent"}
+  }
+}
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis3', spec3, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                Right up until we start looking at cars, which usually have V8s/V10s/V12s, which are notoriously hard and expensive to maintain (and their displacement usually starts at about 4 litres), cars before that point, both with bigger and smaller engines (3.0 litres, most likely a six cylinder vs a 1.2 litre three cylinder, for example) still tend to lose their value about the same, meaning that the running costs even for more complicated cars within this “engine size category” are not yet high enough to have a big effect on the price.
+Only when cars with previously mentioned engine types are concerned, their value does indeed start to fall a lot more.
+
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+        <!-- ============================================
+             VISUALIZATION 4: STATIC IMAGE EXAMPLE (TEMPLATE)
+             For Python/R/other tools - export as image
+             ============================================ -->
+        <article>
+            <header>
+                <h2>4. Depreciation, determined by transmission type + quantity of both types of cars on the market</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                As cars with manual transmissions become increasingly more rare since people prefer automatics, I would like to see how that trend reflects on the car depreciation - do manual transmission cars, considering this information, lose their value faster since less people in general want them?
+
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                I chose to use both a bar chart and a line chart for this data, as it shows the whole picture in the used market: bar chart, as a tool for categorical data, quickly shows that there are still more cars sold on the used market with a manual gearbox, rather than cars with an automatic gearbox, while line chart shows us depreciation figures throughout time with that context in mind.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis4"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec4 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Depreciation, determined by transmission type + quantity of both types of cars on the market",
+    "subtitle": [
+      "Depreciation, computed for each year after the base year, for cars with each transmission type"
+    ],
+    "anchor": "start"
+  },
+  "params": [
+    {
+      "name": "chosenYear",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1992,
+        "max": 2022,
+        "step": 1,
+        "name": "Base year: "
+      }
+    }
+  ],
+  "vconcat": [
+    {
+      "title": {"text": "Listings by transmission type", "anchor": "start"},
+      "data": {
+        "url": "vis4_transmission_counts.csv",
+        "format": {"type": "csv", "parse": {"listing_count": "number"}}
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.transmission_group) && isFinite(datum.listing_count)"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "cornerRadiusTopLeft": 3,
+        "cornerRadiusTopRight": 3
+      },
+      "encoding": {
+        "x": {
+          "field": "transmission_group",
+          "type": "nominal",
+          "title": "Transmission",
+          "sort": ["Manual", "Automatic"],
+          "axis": {"labelAngle": 0}
+        },
+        "y": {
+          "field": "listing_count",
+          "type": "quantitative",
+          "title": "Number of listings",
+          "axis": {"labelExpr": "format(datum.value, ',')", "tickCount": 5}
+        },
+        "tooltip": [
+          {
+            "field": "transmission_group",
+            "type": "nominal",
+            "title": "Transmission"
+          },
+          {
+            "field": "listing_count",
+            "type": "quantitative",
+            "title": "Listings",
+            "format": ","
+          }
+        ]
+      },
+      "width": 1015,
+      "height": 240
+    },
+    {
+      "title": {
+        "text": "Average depreciation, compared to the base year (lines - two transmission types)",
+        "anchor": "start"
+      },
+      "data": {
+        "url": "vis4_transmission_year_bin_medians.csv",
+        "format": {
+          "type": "csv",
+          "parse": {
+            "year": "number",
+            "bin_start": "number",
+            "bin_end": "number",
+            "median_price": "number",
+            "obs_count": "number"
+          }
+        }
+      },
+      "transform": [
+        {
+          "filter": "isValid(datum.transmission_group) && isFinite(datum.year) && isFinite(datum.bin_start) && isFinite(datum.bin_end) && isFinite(datum.median_price)"
+        },
+        {"filter": "datum.year >= chosenYear"},
+        {
+          "calculate": "datum.year == chosenYear ? datum.median_price : null",
+          "as": "base_tmp"
+        },
+        {
+          "joinaggregate": [
+            {"op": "max", "field": "base_tmp", "as": "base_price"}
+          ],
+          "groupby": ["transmission_group", "bin_start", "bin_end"]
+        },
+        {
+          "filter": "isFinite(datum.base_price) && datum.base_price > 0 && datum.year != chosenYear"
+        },
+        {
+          "calculate": "(datum.base_price - datum.median_price) / datum.base_price * 100",
+          "as": "depreciation_percentage"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "mean",
+              "field": "depreciation_percentage",
+              "as": "average_depreciation"
+            }
+          ],
+          "groupby": ["transmission_group", "year"]
+        }
+      ],
+      "layer": [
+        {
+          "mark": {"type": "rule", "strokeDash": [4, 4], "strokeWidth": 1},
+          "encoding": {"y": {"datum": 0}}
+        },
+        {
+          "mark": {
+            "type": "line",
+            "strokeWidth": 2,
+            "interpolate": "monotone",
+            "point": {"filled": true, "size": 60}
+          },
+          "encoding": {
+            "x": {
+              "field": "year",
+              "type": "quantitative",
+              "title": "Year",
+              "axis": {"format": "d", "tickCount": 8}
+            },
+            "y": {
+              "field": "average_depreciation",
+              "type": "quantitative",
+              "title": "Depreciation vs base year (%)",
+              "axis": {
+                "labelExpr": "format(datum.value, '.0f')",
+                "tickCount": 6
+              }
+            },
+            "color": {
+              "field": "transmission_group",
+              "type": "nominal",
+              "title": "Transmission",
+              "legend": {
+                "orient": "right",
+                "symbolType": "stroke",
+                "symbolStrokeWidth": 3
+              }
+            },
+            "tooltip": [
+              {
+                "field": "transmission_group",
+                "type": "nominal",
+                "title": "Transmission"
+              },
+              {
+                "field": "year",
+                "type": "quantitative",
+                "title": "Year",
+                "format": "d"
+              },
+              {
+                "field": "average_depreciation",
+                "type": "quantitative",
+                "title": "Average depreciation (%)",
+                "format": ".1f"
+              }
+            ]
+          }
+        }
+      ],
+      "width": 1015,
+      "height": 260
+    }
+  ],
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "labelColor": "#333",
+      "titleColor": "#222",
+      "padding": 8
+    },
+    "view": {"stroke": "transparent"}
+  }
+}
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis4', spec4, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                Cars with a manual gearbox actually tend to keep their value better than cars with automatic transmissions do, although there are multiple “ifs”:
+-most of the cars sold with a manual gearbox on the used market are old economy cars, from the time when cheap automatic transmissions were still horrible - and considering that they are over 15 years old, their value is already at their lowest point/close to that.
+-modern manual transmission cars are usually sports/enthusiast cars, which, by nature, tend to lose their value slower since they have collectors value attached to them.
+-line chart shows, that after a COVID shock, automatic transmission cars have suddenly started to cost the same as used 2017 examples on average did at that point - and that has happened due to mass production of cheap cars with automatic gearboxes, often EVs (which do not have a gearbox, but technically they are still an “automatic gearbox car”) driving total average lower.
+
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+
+        <!-- ============================================
+             VISUALIZATION 5 - Copy a template above
+             Minimum 5 visualizations required!
+             ============================================ -->
+        <article>
+            <header>
+                <h2>5. Depreciation of cars, using different fuel types</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                Does a car's fuel type determine the rate at which it depreciates? People tend to say that EVs lose their values way quicker, compared to regular cars - this chart shows whether this is the case.
+
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                I chose box plot for this example, since it is effective at showing how spread out depreciation values are, without making the graph even more complicated than it would have been had I chosen a different chart type - though none would convey so much information with such ease.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis5"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec5 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Depreciation of cars, using different fuel types",
+    "subtitle": [
+      "Depreciation is computed compared to the base year"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "vis5_fuel_year_bin_medians.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "bin_start": "number",
+        "bin_end": "number",
+        "median_price": "number",
+        "obs_count": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "chosenYear",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1995,
+        "max": 2022,
+        "step": 1,
+        "name": "Base year: "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "isValid(datum.fuel_type) && isFinite(datum.year) && isFinite(datum.bin_start) && isFinite(datum.median_price)"
+    },
+    {"filter": "datum.year >= chosenYear"},
+    {
+      "calculate": "datum.year == chosenYear ? datum.median_price : null",
+      "as": "base_tmp"
+    },
+    {
+      "joinaggregate": [{"op": "max", "field": "base_tmp", "as": "base_price"}],
+      "groupby": ["fuel_type", "bin_start", "bin_end"]
+    },
+    {
+      "filter": "isFinite(datum.base_price) && datum.base_price > 0 && datum.year != chosenYear"
+    },
+    {
+      "calculate": "(datum.base_price - datum.median_price) / datum.base_price * 100",
+      "as": "depr_pct"
+    },
+    {
+      "filter": "isFinite(datum.depr_pct) && datum.depr_pct >= -300 && datum.depr_pct <= 300"
+    }
+  ],
+  "mark": {"type": "boxplot", "extent": "min-max", "size": 38},
+  "encoding": {
+    "x": {
+      "field": "fuel_type",
+      "type": "nominal",
+      "title": "Fuel type",
+      "sort": ["Petrol", "Diesel", "Hybrid", "EV"],
+      "axis": {"labelAngle": 0}
+    },
+    "y": {
+      "field": "depr_pct",
+      "type": "quantitative",
+      "title": "Depreciation vs base year (%)",
+      "axis": {"labelExpr": "format(datum.value, '.0f')", "tickCount": 8},
+      "scale": {"zero": false}
+    },
+    "color": {"field": "fuel_type", "type": "nominal", "legend": null},
+    "tooltip": [
+      {"field": "fuel_type", "type": "nominal", "title": "Fuel type"},
+      {
+        "field": "bin_start",
+        "type": "quantitative",
+        "title": "Mileage bin (start)",
+        "format": ","
+      },
+      {
+        "field": "bin_end",
+        "type": "quantitative",
+        "title": "Mileage bin (end)",
+        "format": ","
+      },
+      {"field": "year", "type": "quantitative", "title": "Year", "format": "d"},
+      {
+        "field": "depr_pct",
+        "type": "quantitative",
+        "format": ".1f",
+        "title": "Depreciation (%)"
+      },
+      {
+        "field": "obs_count",
+        "type": "quantitative",
+        "title": "Listings in bin-year",
+        "format": ","
+      }
+    ]
+  },
+  "width": 1015,
+  "height": 520,
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "view": {"stroke": "transparent"},
+    "boxplot": {"median": {"strokeWidth": 2}}
+  }
+}
+
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis5', spec5, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                Indeed, electric vehicles tend to lose their value the most - though, in rare instances, these cars actually manage to appreciate in price, and I can link that to the used market for these cars not yet being stable. Diesel cars tend to lose their value significantly more, compared to petrol cars, and that has happened due to two factors: VWs dieselgate scandal, which has ruined their reputation of one of the biggest makers of simple diesel cars - making these cars look unecological and bad to own to many people, and these cars usually tend to accumulate mileage way quicker than other cars do, naturally declining their prices faster. Petrol cars lose their values the slowest, and some examples manage to even appreciate in price short term.
+
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+
+        <!-- ============================================
+             VISUALIZATION 6 - Copy a template above
+             This is the minimum. You can add more!
+             ============================================ -->
+       <article>
+            <header>
+                <h2>6. Average depreciation of each brand over time (with all factors collected together)</h2>
+            </header>
+
+            <!-- CONTEXT & QUESTION (1-2 sentences) -->
+            <h3>Context & Question</h3>
+            <p>
+                Which factors affect depreciation of cars the most? How can a combination of them change the way a car from a particular brand could possibly behave in terms of depreciation?
+            </p>
+
+            <!-- DESIGN DECISIONS (2-3 sentences) -->
+            <h3>Design Decisions</h3>
+            <p>
+                Chose line chart here, once again, since it shows mileage well. Could have potentially grouped cars by categories in order to have less lines blend together, making a colorful mess, but this would mean that information would have been lost - chose a messy tradeoff.
+            </p>
+
+            <!-- THE VISUALIZATION -->
+            <div id="vis6"></div>
+
+            <script type="text/javascript">
+                /* ==========================================
+                   VEGA-LITE SPECIFICATION
+
+                   Replace the spec below with your Vega-Lite JSON.
+                   Set "width": "container" and "height": 400
+
+                   For CSV data: "data": {"url": "your-file.csv"}
+                   (Include CSV file in your ZIP!)
+                   ========================================== */
+                
+                var spec6 = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Average depreciation for each brand over time",
+    "subtitle": [
+      "Depreciation is counted for every parameter, having a tick box below the graph.",
+      "Average of these numbers is the final number, plotted on the graph"
+    ],
+    "anchor": "start"
+  },
+  "data": {
+    "url": "depr_mart_1992_2022_top20flag.csv",
+    "format": {"type": "csv"}
+  },
+  "params": [
+    {
+      "name": "chosenYear",
+      "value": 2017,
+      "bind": {
+        "input": "range",
+        "min": 1992,
+        "max": 2022,
+        "step": 1,
+        "name": "Base year: "
+      }
+    },
+    {
+      "name": "maxYear",
+      "value": 2022,
+      "bind": {
+        "input": "range",
+        "min": 1992,
+        "max": 2022,
+        "step": 1,
+        "name": "Max year: "
+      }
+    },
+    {
+      "name": "top20",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Top 20 brands"}
+    },
+    {
+      "name": "brandBias",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Include brand baseline"}
+    },
+    {
+      "name": "mileageEffect",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Include mileage"}
+    },
+    {
+      "name": "engineSize",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Include engine size"}
+    },
+    {
+      "name": "transmissionType",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Include transmission"}
+    },
+    {
+      "name": "fuelType",
+      "value": true,
+      "bind": {"input": "checkbox", "name": "Include fuel type"}
+    }
+  ],
+  "transform": [
+    {"calculate": "toNumber(datum.baseYear)", "as": "baseYearNum"},
+    {"calculate": "toNumber(datum.year)", "as": "yearNum"},
+    {"calculate": "toNumber(datum.dep_brand)", "as": "dep_brand"},
+    {"calculate": "toNumber(datum.score_mileage)", "as": "score_mileage"},
+    {"calculate": "toNumber(datum.score_engine)", "as": "score_engine"},
+    {"calculate": "toNumber(datum.score_trans)", "as": "score_trans"},
+    {"calculate": "toNumber(datum.score_fuel)", "as": "score_fuel"},
+    {
+      "calculate": "toNumber(datum.is_top20_alltime)",
+      "as": "is_top20_alltime_num"
+    },
+    {
+      "calculate": "toNumber(datum.listing_count_alltime)",
+      "as": "listingCount"
+    },
+    {
+      "filter": "isFinite(datum.baseYearNum) && datum.baseYearNum == chosenYear"
+    },
+    {"filter": "isValid(datum.make) && datum.make != ''"},
+    {
+      "filter": "isFinite(datum.yearNum) && datum.yearNum >= chosenYear && datum.yearNum <= maxYear"
+    },
+    {"filter": "!top20 || datum.is_top20_alltime_num == 1"},
+    {
+      "calculate": "(brandBias ? 1 : 0) + (mileageEffect ? 1 : 0) + (engineSize ? 1 : 0) + (transmissionType ? 1 : 0) + (fuelType ? 1 : 0)",
+      "as": "k"
+    },
+    {
+      "calculate": "datum.k > 0 ? ((brandBias && isFinite(datum.dep_brand) ? datum.dep_brand : 0) + (mileageEffect && isFinite(datum.score_mileage) ? datum.score_mileage : 0) + (engineSize && isFinite(datum.score_engine) ? datum.score_engine : 0) + (transmissionType && isFinite(datum.score_trans) ? datum.score_trans : 0) + (fuelType && isFinite(datum.score_fuel) ? datum.score_fuel : 0)) / datum.k : null",
+      "as": "combined_score"
+    },
+    {"filter": "isFinite(datum.combined_score)"}
+  ],
+  "mark": {"type": "line", "strokeWidth": 2, "interpolate": "monotone"},
+  "encoding": {
+    "x": {
+      "field": "yearNum",
+      "type": "quantitative",
+      "title": "Registration year",
+      "axis": {"format": "d", "tickCount": 8}
+    },
+    "y": {
+      "field": "combined_score",
+      "type": "quantitative",
+      "title": "Average depreciation vs baseline (%)",
+      "axis": {"labelExpr": "format(datum.value, '.0f')", "tickCount": 7},
+      "scale": {"zero": false}
+    },
+    "color": {
+      "field": "make",
+      "type": "nominal",
+      "title": "Brand (make)",
+      "sort": {"field": "listingCount", "order": "descending"},
+      "legend": {
+        "orient": "right",
+        "symbolType": "stroke",
+        "symbolStrokeWidth": 3
+      }
+    },
+    "tooltip": [
+      {"field": "make", "type": "nominal", "title": "Make"},
+      {
+        "field": "listingCount",
+        "type": "quantitative",
+        "title": "Listings (all time)",
+        "format": ","
+      },
+      {
+        "field": "baseYearNum",
+        "type": "quantitative",
+        "title": "Baseline year",
+        "format": "d"
+      },
+      {
+        "field": "yearNum",
+        "type": "quantitative",
+        "title": "Year",
+        "format": "d"
+      },
+      {
+        "field": "combined_score",
+        "type": "quantitative",
+        "title": "Combined (%)",
+        "format": ".2f"
+      },
+      {
+        "field": "dep_brand",
+        "type": "quantitative",
+        "title": "Brand baseline (%)",
+        "format": ".2f"
+      },
+      {
+        "field": "score_mileage",
+        "type": "quantitative",
+        "title": "Mileage score (%)",
+        "format": ".2f"
+      },
+      {
+        "field": "score_engine",
+        "type": "quantitative",
+        "title": "Engine score (%)",
+        "format": ".2f"
+      },
+      {
+        "field": "score_trans",
+        "type": "quantitative",
+        "title": "Transmission score (%)",
+        "format": ".2f"
+      },
+      {
+        "field": "score_fuel",
+        "type": "quantitative",
+        "title": "Fuel score (%)",
+        "format": ".2f"
+      }
+    ]
+  },
+  "width": 1015,
+  "height": 520,
+  "config": {
+    "font": "Arial",
+    "title": {
+      "fontSize": 18,
+      "fontWeight": "bold",
+      "subtitleFontSize": 12,
+      "subtitleColor": "#555",
+      "offset": 10
+    },
+    "axis": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "titlePadding": 10,
+      "labelColor": "#444",
+      "titleColor": "#222",
+      "gridColor": "#e6e6e6",
+      "gridOpacity": 1,
+      "tickColor": "#cccccc",
+      "domainColor": "#bbbbbb"
+    },
+    "legend": {
+      "labelFontSize": 11,
+      "titleFontSize": 13,
+      "labelColor": "#333",
+      "titleColor": "#222",
+      "padding": 8
+    },
+    "view": {"stroke": "transparent"}
+  }
+}
+
+
+
+                // This line embeds the visualization - don't change this
+                vegaEmbed('#vis6', spec6, { actions: false });
+            </script>
+
+            <!-- KEY INSIGHTS (2-3 sentences) -->
+            <h3>Key Insights</h3>
+            <p>
+                This graph allows us to see major changes in depreciation rates during exact years, and likely affecting exact brands - and, just by looking at the graph and choosing/removing factors from the equation, the likely cause of those changes can be pretty much instantly identified. In other words, it more or less shows everything I have previously shown on a single graph and answers similar questions.
+            </p>
+
+            <!-- DATA SOURCE -->
+            <footer>
+                <strong>Data Source:</strong>
+                UK Used Car Listing Data, Guanhao Peng, 2022. https://www.kaggle.com/datasets/guanhaopeng/uk-used-car-market
+            </footer>
+        </article>
+
+        <!-- ============================================
+             ADD MORE VISUALIZATIONS: Copy an <article> block above
+             ============================================ -->
+
+        <!-- ============================================
+             REFLECTION (Optional but recommended)
+             ============================================ -->
+        <article>
+            <header>
+                <h2>Reflection</h2>
+            </header>
+            <p>
+                This portfolio, for the most part, has supported general knowledge about what makes cars depreciate more, and what does not - all while showing the actual extent of the depreciation, and nuance, which are usually not remembered when this knowledge is being shared.
+            </p>
+        </article>
+
+        <!-- ============================================
+             AI USAGE DOCUMENTATION (If applicable)
+             See ASSIGNMENT.md for AI policy requirements
+             ============================================ -->
+        <article>
+            <header>
+                <h2>AI Usage Documentation</h2>
+            </header>
+            <p>
+                https://chatgpt.com/share/6946f7e3-70c4-8012-a525-b31a275998e2 - searching for the dataset.
+            </p>
+            <p>
+                <small><em>Remember: All AI usage must be documented. Include links to shared conversations
+                or PDF exports in a folder called AI_Documentation in your ZIP archive.</em></small>
+            </p>
+        </article>
+
+        <!-- ============================================
+             FOOTER
+             ============================================ -->
+        <footer style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #ddd;">
+            <p>Created by Volodymyr Bublyk | Principles of Data Visualization | KSE Fall 2025</p>
+            <p>Last updated: 20.12.2025</p>
+        </footer>
+
+    </main>
+
+    <!-- ============================================
+         BEFORE SUBMITTING:
+
+         ✓ All [placeholders] replaced with your content
+         ✓ Minimum 5 visualizations included
+         ✓ Video link working and embedded
+         ✓ Introduction explains unified theme (3-5 sentences)
+         ✓ Each viz has: Context, Design, Insights, Source
+         ✓ ZIP named: Portfolio_[LastName]_[FirstName].zip
+         ✓ All datasets and AI documentation included in ZIP
+
+         📋 Complete checklist in ASSIGNMENT.md
+
+         DELETE THIS COMMENT BLOCK BEFORE SUBMITTING!
+         ============================================ -->
+
+</body>
+</html>
